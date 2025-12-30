@@ -104,3 +104,17 @@ Integration tests for full CRUD workflows
 SQL Server provider swap
 Dockerfile + CI pipeline
 FluentValidation for request validation
+
+## Authentication (JWT demo)
+This repo includes a minimal JWT example:
+- `POST /api/auth/login` returns a Bearer token (demo accepts any non-empty creds)
+- `/api/products/*` is protected with `[Authorize]`
+
+Example:
+```bash
+TOKEN=$(curl -s -X POST http://localhost:5112/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"john","password":"test"}' | python3 -c "import sys, json; print(json.load(sys.stdin)['access_token'])")
+
+curl -i http://localhost:5112/api/products -H "Authorization: Bearer $TOKEN"
+
