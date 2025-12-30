@@ -1,4 +1,4 @@
-# donet-crash
+# donet-crash Here we have an ASP.NET Core Web API that exposes endpoints like /health, /weatherforecast (demo), and /api/products (real CRUD). It uses middleware for request logging and global error handling, and it uses EF Core + SQLite to persist products, with migrations to create/update the database schema. You can run it locally and verify behavior via Swagger or curl. Tests run in ~1–2 seconds to validate basic functionality.
 🚀 CrashApi — Production-Ready ASP.NET Core Web API (.NET 9)
 A clean, interview-ready ASP.NET Core Web API demonstrating production fundamentals:
 Layered architecture (Controllers → Services → Data)
